@@ -2,7 +2,7 @@
    SPDX-License-Identifier: GPL-3.0-or-later */
 
 import { Injectable } from '@angular/core';
-import { makeRandomGenerator } from '../../../shared/core/random-generator';
+import { RandomGenerator, RandomState } from '../../../shared/core/random-generator';
 import { Utility } from '../../../shared/classes/utility';
 import { MeshData } from '../rendering/mesh-rendering.service';
 import { SiteConstants } from '../../../shared/classes/site-constants';
@@ -11,6 +11,7 @@ import { RIVER_AXIS } from './river';
 import { Geometry } from '../../../shared/classes/graphics';
 import { BitVector } from '../../../shared/core/bitvector';
 import { Material } from './materials';
+import { SessionStateService } from '../../session-state/session-state.service';
 
 export type CenterlinePost = {
   elevation: number;
@@ -50,12 +51,23 @@ export class TerrainModelService {
   /** Cached copy of most recent mesh for elevation queries. */
   public terrainMeshData: MeshData;
 
-  private readonly random0to1 = makeRandomGenerator(2093415, 3205892098, 239837, 13987483);
+  /** The random state that generated current `fractalElevations`. */
+  private readonly randomState: RandomState = [2093415, 3205892098, 239837, 13987483];
+  private readonly randomGenerator = new RandomGenerator(...this.randomState);
   private roadCenterLine: CenterlinePost[];
   // visible-for-testing
   readonly fractalElevations: Float32Array[];
 
-  constructor(private readonly bridgeService: BridgeService) {
+  constructor(
+    private readonly bridgeService: BridgeService,
+    sessionStateService: SessionStateService,
+  ) {
+    // Rehydrate before building initial terrain.
+    sessionStateService.register(
+      'terrainmodel.service',
+      () => this.dehydrate(),
+      state => this.rehydrate(state),
+    );
     this.fractalElevations = this.buildFractalTerrain(TerrainModelService.POST_COUNT);
     this.roadCenterLine = this.buildRoadCenterLine();
     this.terrainMeshData = this.buildTerrainMeshData();
@@ -227,9 +239,14 @@ export class TerrainModelService {
    * using the diamond/square algorithm.
    */
   private buildFractalTerrain(arg: number | Float32Array[]): Float32Array[] {
-    // Make the first random() zero so the center of terrain isn't a crazy elevation.
-    let randomCount = 0;
-    const random = () => (randomCount++ === 0 ? 0 : 2 * this.random0to1() - 1);
+    // Checkpoint state and make the first random() zero so terrain center post isn't crazy.
+    this.randomGenerator.getState(this.randomState);
+    let nextRandom = 0;
+    const random = () => {
+      const rtn = nextRandom;
+      nextRandom = 2 * this.randomGenerator.next - 1; // [-1..1)
+      return rtn;
+    };
     // Create square array or use existing one.
     const y = typeof arg === 'number' ? Array.from({ length: arg }, () => new Float32Array(arg)) : arg;
     const size = y.length;
@@ -631,4 +648,16 @@ export class TerrainModelService {
     const halfSpanLength = 0.5 * this.bridgeService.designConditions.spanLength;
     return (j - halfGridCount) * metersPerGrid + halfSpanLength;
   }
+
+  private dehydrate(): State {
+    return { randomState: this.randomState };
+  }
+
+  private rehydrate(state: State) {
+    this.randomGenerator.state = state.randomState;
+  }
 }
+
+type State = {
+  randomState: RandomState;
+};
