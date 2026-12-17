@@ -356,10 +356,10 @@
           <li><span class="b">橋台</span>控制是否繪製橋台與道路路面。</li>
           <li><span class="b">卡車</span>控制是否顯示或隱藏代表載重的卡車模型。</li>
           <li>
-            <span class="b">色彩</span>控制是否以顏色呈現<topic-popup name="glos_forces">桿件內力</topic-popup>。勾選此項時，當<topic-popup name="glos_loads">載重</topic-popup>行經橋面，<topic-popup name="glos_compression">壓力</topic-popup>會以<span class="c5b">紅色</span>表示，<topic-popup name="glos_tension">拉力</topic-popup>會以<span class="c1b">藍色</span>表示。色彩越鮮明代表受力越大；未受力則以<span class="c14b">平淡灰色</span>表示。
+            <span class="b">桿件受力色彩</span>控制是否以顏色呈現<topic-popup name="glos_forces">桿件內力</topic-popup>。勾選此項時，當<topic-popup name="glos_loads">載重</topic-popup>行經橋面，<topic-popup name="glos_compression">壓力</topic-popup>會以<span class="c5b">紅色</span>表示，<topic-popup name="glos_tension">拉力</topic-popup>會以<span class="c1b">藍色</span>表示。色彩越鮮明代表受力越大；未受力則以<span class="c14b">平淡灰色</span>表示。
           </li>
           <li>
-            <span class="b">變形誇大</span>控制是否放大桿件的變形量以便觀察。未勾選時動畫呈現真實比例；勾選時桁架在受力下的形狀變化會放大 20 倍，讓變形更易於察覺。
+            <span class="b">放大形變效果</span>控制是否放大桿件的變形量以便觀察。未勾選時動畫呈現真實比例；勾選時桁架在受力下的形狀變化會放大 20 倍，讓變形更易於察覺。
           </li>
           <li>移動<span class="b">速度滑桿</span>可改變卡車行駛的速度。</li>
           <li>
@@ -379,7 +379,7 @@
   <div class="p">
     放慢卡車行駛速度，能讓您更清楚地觀察測試進行時各桿件如何承受與釋放載重。
   </div>
-  <div class="p">關閉「色彩」與「變形誇大」能呈現橋梁實際運作時最逼真的視覺效果。</div>
+  <div class="p">關閉「桿件受力色彩」與「放大形變效果」能呈現橋梁實際運作時最逼真的視覺效果。</div>
 </ng-template>
 <ng-template topic-name="hlp_animation_controls">
   <h1>動畫控制</h1>
@@ -1889,21 +1889,21 @@
   </div>
   <div class="p">
     <img
-      alt="誇大變形"
+      alt="放大形變效果"
       src="img/help/chekmark.png"
     />
-    <b>誇大變形</b>核取方塊位於<topic-link name="hlp_animation_settings">動畫設定</topic-link>中。若開啟，橋梁的彎曲變形會放大 20 倍顯示，讓您更清楚觀察桁架<topic-popup name="glos_members">桿件</topic-popup>在承受載重時如何縮短與伸長；若關閉此選項，則不會誇大顯示<topic-popup name="glos_displacement">位移</topic-popup>。
+    <b>放大形變效果</b>核取方塊位於<topic-link name="hlp_animation_settings">動畫設定</topic-link>中。若開啟，橋梁的彎曲變形會放大 20 倍顯示，讓您更清楚觀察桁架<topic-popup name="glos_members">桿件</topic-popup>在承受載重時如何縮短與伸長；若關閉此選項，則不會誇大顯示<topic-popup name="glos_displacement">位移</topic-popup>。
   </div>
   <div class="p">
     <img
-      alt="桿件顏色"
+      alt="桿件受力色彩"
       src="img/help/chekmark.png"
     />
-    <b>桿件顏色</b>核取方塊位於<topic-link name="hlp_animation_settings">動畫設定</topic-link>中。若開啟，桿件在動畫播放期間會改變顏色，以顯示<topic-popup name="glos_member_force">桿件內力</topic-popup>的大小：<span class="c5b">紅色</span>代表<topic-popup name="glos_compression">壓力</topic-popup>，<span class="c1b">藍色</span>代表<topic-popup name="glos_tension">拉力</topic-popup>。顏色越深，代表該桿件越接近破壞極限。若關閉此選項，桿件在動畫期間將不會變色。
+    <b>桿件受力色彩</b>核取方塊位於<topic-link name="hlp_animation_settings">動畫設定</topic-link>中。若開啟，桿件在動畫播放期間會改變顏色，以顯示<topic-popup name="glos_member_force">桿件內力</topic-popup>的大小：<span class="c5b">紅色</span>代表<topic-popup name="glos_compression">壓力</topic-popup>，<span class="c1b">藍色</span>代表<topic-popup name="glos_tension">拉力</topic-popup>。顏色越深，代表該桿件越接近破壞極限。若關閉此選項，桿件在動畫期間將不會變色。
   </div>
   <h2 class="btop">注意事項與提示</h2>
   <div class="p">
-    動畫開始播放後，您可以關閉誇大變形與桿件顏色選項，讓橋梁外觀呈現得盡可能逼真。
+    動畫開始播放後，您可以關閉「放大形變效果」與「桿件受力色彩」選項，讓橋梁外觀呈現得盡可能逼真。
   </div>
   <div class="p">
     動畫中的陰影效果可能會加重電腦顯示硬體的負擔。如果動畫播放緩慢或卡頓，關閉陰影選項或許能改善流暢度。
